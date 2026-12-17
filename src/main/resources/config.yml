@@ -1,0 +1,35 @@
+# ============================================================
+#  Clanes - configuracion
+# ============================================================
+
+clan:
+  id:
+    # El identificador solo admite letras, numeros y _ (se guarda en minusculas)
+    min-length: 2
+    max-length: 12
+    # Identificadores que no se pueden usar
+    reserved: [admin, staff, clan, clans, clanes, help, create, list, info]
+  display:
+    # Largo maximo del nombre visual SIN contar los codigos de color
+    max-visible-length: 24
+  description:
+    max-visible-length: 60
+  max-members: 30
+  # Tiempo que dura una invitacion
+  invite-expire-seconds: 300
+
+# PlaceholderAPI (%clanes_...%)
+placeholders:
+  # Texto que devuelven las variables de texto cuando el jugador no tiene clan
+  # (las de numeros devuelven 0 y las de si/no devuelven false)
+  no-clan: ""
+
+# Rango minimo necesario para cada accion.
+# Valores: MEMBER, MOD, ADMIN, CO_LEADER, LEADER
+# Reglas fijas: solo se puede expulsar o cambiar el rango a alguien de rango MENOR al tuyo,
+# y solo se puede dar un rango MENOR al tuyo (el lider da hasta co-lider, el co-lider hasta admin...).
+ranks:
+  invite: MOD
+  kick: MOD
+  manage-roles: ADMIN
+  edit-settings: ADMIN

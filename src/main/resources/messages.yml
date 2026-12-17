@@ -1,0 +1,78 @@
+# ============================================================
+#  Clanes - mensajes
+#  Codigos de color: &a, &l ... y RGB &#RRGGBB
+#  Placeholders: {player} {clan} {actor} {role} {min} {max} {count}
+# ============================================================
+
+prefix: "&8[&bClanes&8] &7"
+
+# --- generales
+only-players: "&cEste comando solo puede usarlo un jugador."
+no-permission: "&cNo tienes permiso para hacer eso."
+no-permission-role: "&cTu rango en el clan no te permite hacer eso."
+reloaded: "&aConfiguración y mensajes recargados."
+unknown-sub: "&cSubcomando desconocido."
+usage-join: "&cUso: &f/clan join <id>"
+
+# --- clan
+already-in-clan: "&cYa perteneces a un clan."
+not-in-clan: "&cNo perteneces a ningún clan."
+clan-not-found: "&cNo existe ese clan."
+clan-full: "&cEl clan está lleno."
+not-open: "&cEse clan es solo por invitación."
+id-invalid: "&cIdentificador inválido: usa letras, números y _ ({min} a {max} caracteres)."
+id-reserved: "&cEse identificador no está permitido."
+id-taken: "&cYa existe un clan con ese identificador."
+display-invalid: "&cNombre visual inválido: debe tener entre 1 y {max} caracteres visibles (sin contar los colores)."
+display-taken: "&cYa existe un clan con ese nombre visual."
+description-invalid: "&cLa descripción es demasiado larga (máximo {max} caracteres visibles)."
+clan-created: "&aHas creado el clan {clan}&a."
+clan-disbanded: "&cEl clan {clan}&c ha sido disuelto."
+clan-disbanded-you: "&aHas disuelto el clan {clan}&a."
+force-disbanded: "&aClan {clan}&a disuelto."
+settings-saved: "&aAjustes del clan guardados."
+settings-changed: "&e{player} cambió los ajustes del clan."
+disband-mismatch: "&cEl identificador no coincide. No se disolvió el clan."
+
+# --- miembros
+joined: "&aTe has unido al clan {clan}&a."
+member-joined: "&a{player} se unió al clan."
+left: "&eHas salido del clan {clan}&e."
+member-left: "&e{player} salió del clan."
+leader-cannot-leave: "&cEl líder no puede salir del clan. Transfiere el trono o disuelve el clan."
+only-leader: "&cSolo el líder del clan puede hacer eso."
+member-not-found: "&cEse jugador no es miembro de tu clan."
+cannot-self: "&cNo puedes hacer eso contigo mismo."
+kicked-notify: "&cFuiste expulsado del clan {clan}&c por {player}."
+member-kicked: "&c{player} fue expulsado del clan por {actor}."
+role-set: "&a{player} ahora es &f{role}&a."
+role-changed-notify: "&eTu rango en el clan ahora es &f{role}&e."
+throne-transferred: "&6{player} es el nuevo líder del clan (trono transferido por {actor})."
+throne-you: "&6¡Ahora eres el líder del clan!"
+
+# --- invitaciones
+invite-self: "&cNo puedes invitarte a ti mismo."
+target-in-clan: "&c{player} ya pertenece a un clan."
+already-invited: "&c{player} ya tiene una invitación pendiente de tu clan."
+player-offline: "&c{player} no está conectado."
+invite-sent: "&aInvitación enviada a {player}."
+invite-received: "&e{player} te invitó al clan {clan}&e."
+invite-click: " &a&l[Ver invitaciones]"
+invites-pending: "&eTienes {count} invitación(es) de clan pendiente(s)."
+invite-none: "&cEsa invitación no existe o ya expiró."
+invite-denied: "&eInvitación rechazada."
+
+# --- ayuda
+help-title: "&b&lClanes &7- comandos"
+help-main: "&f/clan &7- abre el menú de clanes"
+help-create: "&f/clan create [id] [nombre visual] &7- crear un clan"
+help-info: "&f/clan info [id] &7- información de un clan"
+help-members: "&f/clan members &7- gestionar miembros"
+help-invite: "&f/clan invite [jugador] &7- invitar a un jugador"
+help-invites: "&f/clan invites &7- ver tus invitaciones"
+help-settings: "&f/clan settings &7- ajustes del clan"
+help-list: "&f/clan list &7- lista de clanes"
+help-join: "&f/clan join <id> &7- unirte a un clan abierto"
+help-leave: "&f/clan leave &7- salir del clan"
+help-disband: "&f/clan disband &7- disolver el clan (líder)"
+help-admin: "&c/clan reload &7| &c/clan forcedisband <id> &7- administración"
