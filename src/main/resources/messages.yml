@@ -16,7 +16,7 @@ usage-join: "&cUso: &f/clan join <id>"
 
 # --- clan
 already-in-clan: "&cYa perteneces a un clan."
-not-in-clan: "&cNo perteneces a ningún clan."
+not-in-clan: "&cNo perteneces a ningún clan. Crea uno con &f/clan create&c."
 clan-not-found: "&cNo existe ese clan."
 clan-full: "&cEl clan está lleno."
 not-open: "&cEse clan es solo por invitación."
@@ -64,8 +64,8 @@ invite-denied: "&eInvitación rechazada."
 
 # --- ayuda
 help-title: "&b&lClanes &7- comandos"
-help-main: "&f/clan &7- abre el menú de clanes"
-help-create: "&f/clan create [id] [nombre visual] &7- crear un clan"
+help-main: "&f/clan &7- con clan: menú del clan | sin clan: invitaciones y lista para unirte"
+help-create: "&f/clan create [id] [nombre visual] &7- crear un clan (sin argumentos abre el menú)"
 help-info: "&f/clan info [id] &7- información de un clan"
 help-members: "&f/clan members &7- gestionar miembros"
 help-invite: "&f/clan invite [jugador] &7- invitar a un jugador"

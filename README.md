@@ -15,8 +15,8 @@ Local: `mvn clean package` con JDK 25.
 
 | Comando | Qué hace |
 |---|---|
-| `/clan` | Sin clan: menú para **crear** (identificador + nombre visual). Con clan: **menú de navegación** |
-| `/clan create [id] [nombre visual]` | Crear (sin argumentos abre el menú) |
+| `/clan` | Sin clan: **invitaciones recibidas y lista de clanes** para unirte a uno. Con clan: **menú de navegación** |
+| `/clan create [id] [nombre visual]` | Crear un clan (sin argumentos abre el menú de creación con identificador + nombre visual). Es la única forma de crear |
 | `/clan members` | Menú de miembros: ascender/degradar (Mod, Admin, Co-líder), expulsar, transferir el trono |
 | `/clan invite [jugador]` | Invitar (sin argumentos abre el menú con lista de jugadores) |
 | `/clan invites` | Invitaciones recibidas (aceptar/rechazar) |

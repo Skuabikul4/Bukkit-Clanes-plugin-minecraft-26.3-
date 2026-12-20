@@ -150,7 +150,7 @@ public final class ClanMenus {
         Clan c = mgr.getClanOf(p.getUniqueId());
         if (c == null) {
             flash(p, msg.plain("not-in-clan"));
-            openCreate(p, "", "", null);
+            openJoin(p);
         }
         return c;
     }
@@ -181,14 +181,46 @@ public final class ClanMenus {
     //  Entrada principal
     // =====================================================================
 
-    /** /clan: crear (si no tienes clan) o navegacion (si ya tienes uno). */
+    /** /clan: sin clan -> invitaciones y lista para unirte; con clan -> menu de navegacion. */
     public void openMain(Player p) {
         Clan c = mgr.getClanOf(p.getUniqueId());
         if (c == null) {
-            openCreate(p, "", "", null);
+            openJoin(p);
         } else {
             openNav(p);
         }
+    }
+
+    // =====================================================================
+    //  Sin clan: invitaciones + lista de clanes
+    // =====================================================================
+
+    public void openJoin(Player p) {
+        List<ClanManager.Invite> list = mgr.invitesFor(p.getUniqueId());
+
+        List<Component> lines = new ArrayList<>();
+        lines.add(t("Todavía no perteneces a ningún clan.", NamedTextColor.GRAY));
+        lines.add(t("Acepta una invitación o únete a un clan abierto desde la lista.", NamedTextColor.GRAY));
+        lines.add(t("Para crear tu propio clan usa /clan create", NamedTextColor.DARK_GRAY));
+        lines.add(list.isEmpty()
+                ? t("No tienes invitaciones pendientes.", NamedTextColor.DARK_GRAY)
+                : t("Invitaciones pendientes: " + list.size(), NamedTextColor.YELLOW));
+
+        List<ActionButton> buttons = new ArrayList<>();
+        for (ClanManager.Invite inv : list) {
+            Clan c = mgr.getClan(inv.clanId());
+            if (c == null) continue;
+            Component label = Component.empty()
+                    .append(t("✉ ", NamedTextColor.YELLOW))
+                    .append(c.displayComponent())
+                    .append(t(" · de " + inv.inviterName(), NamedTextColor.GRAY));
+            final String id = c.getId();
+            buttons.add(btn(label, t("Ver la invitación"), W_WIDE, pl -> openInviteDetail(pl, id)));
+        }
+        buttons.add(btn(t("Lista de clanes", NamedTextColor.AQUA), t("Mira todos los clanes y únete a uno abierto"),
+                W_WIDE, pl -> openList(pl, 0)));
+
+        show(p, t("Unirse a un clan", NamedTextColor.AQUA), lines, List.of(), buttons, 1);
     }
 
     // =====================================================================
@@ -211,7 +243,6 @@ public final class ClanMenus {
                 DialogInput.text("id", W_WIDE, t("Identificador"), true, idVal, mgr.idMax(), null),
                 DialogInput.text("display", W_WIDE, t("Nombre visual"), true, dispVal, 120, null));
 
-        int pending = mgr.invitesFor(p.getUniqueId()).size();
         List<ActionButton> buttons = new ArrayList<>();
         buttons.add(formBtn(t("Crear clan", NamedTextColor.GREEN), t("Crea el clan con estos datos"), W_HALF,
                 (pl, v) -> {
@@ -228,11 +259,9 @@ public final class ClanMenus {
                 }));
         buttons.add(formBtn(t("Vista previa", NamedTextColor.AQUA), t("Mira cómo se verá el nombre"), W_HALF,
                 (pl, v) -> openCreate(pl, txt(v, "id"), txt(v, "display"), null)));
-        buttons.add(btn(t("Lista de clanes"), null, W_HALF, pl -> openList(pl, 0)));
-        buttons.add(btn(t("Invitaciones" + (pending > 0 ? " (" + pending + ")" : ""),
-                pending > 0 ? NamedTextColor.YELLOW : NamedTextColor.WHITE), null, W_HALF, this::openInvites));
+        buttons.add(btn(t("« Volver"), null, W_HALF, this::openMain));
 
-        show(p, t("Clanes", NamedTextColor.AQUA), lines, inputs, buttons, 2);
+        show(p, t("Crear clan", NamedTextColor.AQUA), lines, inputs, buttons, 2);
     }
 
     // =====================================================================
@@ -660,7 +689,7 @@ public final class ClanMenus {
                         return;
                     }
                     flash(pl, msg.plain("left", "clan", c.displayComponent()));
-                    openCreate(pl, "", "", null);
+                    openMain(pl);
                 },
                 this::openNav);
     }
@@ -702,7 +731,7 @@ public final class ClanMenus {
                 return;
             }
             flash(pl, msg.plain("clan-disbanded-you", "clan", disp));
-            openCreate(pl, "", "", null);
+            openMain(pl);
         }));
         buttons.add(btn(t("Cancelar"), null, W_HALF, this::openNav));
 
