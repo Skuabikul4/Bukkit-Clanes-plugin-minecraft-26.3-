@@ -12,6 +12,7 @@ no-permission: "&cNo tienes permiso para hacer eso."
 no-permission-role: "&cTu rango en el clan no te permite hacer eso."
 reloaded: "&aConfiguración y mensajes recargados."
 unknown-sub: "&cSubcomando desconocido."
+menu-error: "&cOcurrió un error en el menú. Avisa a un administrador (el detalle está en la consola)."
 usage-join: "&cUso: &f/clan join <id>"
 
 # --- clan

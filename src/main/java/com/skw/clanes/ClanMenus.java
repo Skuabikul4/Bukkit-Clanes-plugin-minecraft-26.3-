@@ -8,6 +8,8 @@ import io.papermc.paper.registry.data.dialog.action.DialogAction;
 import io.papermc.paper.registry.data.dialog.body.DialogBody;
 import io.papermc.paper.registry.data.dialog.input.DialogInput;
 import io.papermc.paper.registry.data.dialog.type.DialogType;
+import net.kyori.adventure.audience.Audience;
+import net.kyori.adventure.identity.Identity;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickCallback;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -26,6 +28,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
+import java.util.logging.Level;
 
 /**
  * Todos los menus del plugin. Usan los dialogos nativos de Paper (igual que SparkLogin):
@@ -86,23 +89,46 @@ public final class ClanMenus {
         }
     }
 
+    /** Averigua que jugador hizo clic (el audience puede no ser directamente un Player). */
+    private Player who(Audience audience) {
+        if (audience instanceof Player p) return p;
+        try {
+            UUID id = audience.get(Identity.UUID).orElse(null);
+            if (id != null) return Bukkit.getPlayer(id);
+        } catch (Throwable ignored) {
+            // sin identidad
+        }
+        return null;
+    }
+
+    /** Ejecuta la accion de un boton con el jugador resuelto; los errores se registran y se avisan, nunca se tragan. */
+    private void run(Audience audience, Consumer<Player> task) {
+        final Player p = who(audience);
+        if (p == null) {
+            plugin.getLogger().warning("Clic de menu ignorado: no se pudo identificar al jugador (audience = "
+                    + (audience == null ? "null" : audience.getClass().getName()) + ")");
+            return;
+        }
+        sync(() -> {
+            if (!p.isOnline()) return;
+            try {
+                task.accept(p);
+            } catch (Throwable ex) {
+                plugin.getLogger().log(Level.SEVERE, "Error al procesar un menu de clanes (jugador " + p.getName() + ")", ex);
+                p.sendMessage(msg.get("menu-error"));
+            }
+        });
+    }
+
     private ActionButton btn(Component label, Component tooltip, int width, Consumer<Player> click) {
-        return ActionButton.create(label, tooltip, width, DialogAction.customClick((view, audience) -> {
-            if (!(audience instanceof Player p)) return;
-            sync(() -> {
-                if (p.isOnline()) click.accept(p);
-            });
-        }, opts()));
+        return ActionButton.create(label, tooltip, width,
+                DialogAction.customClick((view, audience) -> run(audience, click), opts()));
     }
 
     private ActionButton formBtn(Component label, Component tooltip, int width,
                                  BiConsumer<Player, DialogResponseView> click) {
-        return ActionButton.create(label, tooltip, width, DialogAction.customClick((view, audience) -> {
-            if (!(audience instanceof Player p)) return;
-            sync(() -> {
-                if (p.isOnline()) click.accept(p, view);
-            });
-        }, opts()));
+        return ActionButton.create(label, tooltip, width,
+                DialogAction.customClick((view, audience) -> run(audience, p -> click.accept(p, view)), opts()));
     }
 
     private static String txt(DialogResponseView view, String key) {
